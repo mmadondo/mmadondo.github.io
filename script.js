@@ -1,78 +1,33 @@
-/* ============================================================
-   Malvern Madondo — Site Scripts
-   ============================================================ */
+/* Malvern Madondo — site scripts */
 
-(function () {
-  "use strict";
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const toggle = document.getElementById('theme-toggle');
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+  if (!toggle) return;
 
-  var root = document.documentElement;
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  let preference = root.dataset.theme;
+  if (preference !== 'light' && preference !== 'dark') preference = null;
 
-  /* ---- Footer year ---- */
-  var yearEl = document.getElementById("year");
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  /* ---- Theme toggle (initial theme is set inline in <head>) ---- */
-  var toggle = document.getElementById("theme-toggle");
-  var media = window.matchMedia("(prefers-color-scheme: dark)");
-
-  function setTheme(dark) {
-    if (dark) root.setAttribute("data-theme", "dark");
-    else root.removeAttribute("data-theme");
+  function syncTheme() {
+    const dark = preference ? preference === 'dark' : system.matches;
+    if (preference) root.dataset.theme = preference;
+    else delete root.dataset.theme;
+    toggle.setAttribute('aria-pressed', String(dark));
   }
 
-  function savedTheme() {
-    try { return localStorage.getItem("theme"); } catch (e) { return null; }
-  }
+  toggle.addEventListener('click', () => {
+    const dark = toggle.getAttribute('aria-pressed') === 'true';
+    preference = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', preference); } catch (_) {}
+    syncTheme();
+  });
 
-  if (toggle) {
-    toggle.addEventListener("click", function () {
-      var dark = root.getAttribute("data-theme") !== "dark";
-      setTheme(dark);
-      try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
-    });
-  }
-
-  // Follow system changes until the visitor picks a theme explicitly
-  if (media.addEventListener) {
-    media.addEventListener("change", function (e) {
-      if (!savedTheme()) setTheme(e.matches);
-    });
-  }
-
-  /* ---- Fade sections in on scroll ---- */
-  var items = document.querySelectorAll(".fade-in");
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (!("IntersectionObserver" in window) || reduceMotion) {
-    items.forEach(function (el) { el.classList.add("visible"); });
-  } else {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
-    items.forEach(function (el) { observer.observe(el); });
-  }
-
-  /* ---- Gentle photo swap ---- */
-  var img = document.getElementById("propic");
-  if (img && !reduceMotion) {
-    var photos = ["./img/face1.jpg", "./img/face2.jpg"];
-    var i = 0;
-    // Preload the second photo so the swap doesn't flash
-    var pre = new Image();
-    pre.src = photos[1];
-
-    setInterval(function () {
-      i = (i + 1) % photos.length;
-      img.style.opacity = "0";
-      setTimeout(function () {
-        img.src = photos[i];
-        img.style.opacity = "1";
-      }, 400);
-    }, 8000);
-  }
+  if (system.addEventListener) system.addEventListener('change', syncTheme);
+  else if (system.addListener) system.addListener(syncTheme);
+  syncTheme();
+  toggle.hidden = false;
 })();
