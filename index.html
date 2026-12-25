@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=6">
+  <link rel="stylesheet" href="./style.css?v=8">
   <script src="./script.js" defer></script>
 </head>
 <body>
@@ -37,7 +37,13 @@
       <div class="hero-text">
         <h1 class="hero-name">Malvern Madondo</h1>
         <p class="hero-title">Postdoctoral Associate · Duke University</p>
-        <p class="hero-tagline">I study how AI systems can learn, adapt, and make decisions reliably in healthcare. My research draws on <em>reinforcement learning, optimal control, and mathematical optimization</em>, with a focus on the oversight of adaptive and multi-agent clinical AI.</p>
+        <p class="hero-tagline">
+          I develop methods to keep AI systems reliable once they are deployed. In hospitals,
+          teams of AI agents are beginning to order tests, monitor patients and record results,
+          with supervisory agents coordinating them. My research draws on
+          <em>reinforcement learning, optimal control and optimization</em> to make sure both
+          kinds of agents work as intended.
+        </p>
         <nav class="hero-links" aria-label="Contact and profiles">
           <a href="mailto:malvern.research@gmail.com">Email</a>
           <a href="https://scholar.google.com/citations?user=yYwEzOcAAAAJ&amp;hl=en">Scholar</a>
@@ -51,37 +57,375 @@
     <!-- Great Zimbabwe-inspired segmented masonry motif -->
     <div class="heritage-band" aria-hidden="true"></div>
     <main id="main" tabindex="-1">
-<section class="section" id="about">
+      <section class="section" id="about">
         <h2 class="section-title">About</h2>
-        <p>I am a Postdoctoral Associate in the Department of Surgery at Duke University, where I work with the Kamaleswaran Lab on safe and reliable decision-making in healthcare.</p>
-        <p>Previously, I was a Research Scientist at the University of Chicago, developing reinforcement learning methods for adaptive radiation therapy. I have also conducted research at IBM Research and Eli Lilly on sequential decision-making, physiological control, and environmental systems.</p>
-        <p>I received my PhD in Computer Science from Emory University, advised by <a href="https://www.math.emory.edu/~lruthot/">Lars Ruthotto</a> and supported by a <a href="https://research.google/programs-and-events/phd-fellowship/recipients/?filtertab=2021">Google PhD Fellowship</a> in Computational Neural and Cognitive Sciences.
-          My doctoral research explored the intersection of machine learning, optimal control, and computational modeling of physiological systems. I studied Computer Science and Mathematics at <a href="https://www.css.edu/">The College of St. Scholastica</a>.</p>
+        <p>
+          I am a Postdoctoral Associate in the Department of Surgery at Duke University, working
+          with the Kamaleswaran Lab on safe and reliable decision-making in healthcare. Previously,
+          I was a Research Scientist at the University of Chicago, developing reinforcement
+          learning methods for adaptive radiation therapy.
+        </p>
+        <p>
+          I received my PhD in Computer Science from Emory University, advised by
+          <a href="https://www.math.emory.edu/~lruthot/">Lars Ruthotto</a> and supported by a
+          <a href="https://research.google/programs-and-events/phd-fellowship/recipients/?filtertab=2021">Google PhD Fellowship</a>.
+          I have also done research at IBM Research and Eli Lilly, and studied Computer Science and
+          Mathematics at <a href="https://www.css.edu/">The College of St. Scholastica</a>.
+        </p>
       </section>
-<section class="section" id="research">
+
+      <section class="section" id="research">
         <h2 class="section-title">Research</h2>
-        <p class="lead"><strong>How can clinical AI systems adapt, learn, and make consequential decisions without compromising safety, reliability, or human oversight?</strong></p>
-        <p>I approach this question from learning and control. Rather than treating safety only as a property of a trained model, I study the larger system it operates in: other agents, clinicians, and a changing environment.</p>
-        <ul class="directions">
-          <li><h3>Supervisory control and oversight</h3><p>Monitoring, constraining, and intervening in the behavior of interacting AI agents, with humans in the loop.</p></li>
-          <li><h3>Decision-making from observational data</h3><p>Offline reinforcement learning, off-policy evaluation, and constrained sequential decisions when experimentation is costly.</p></li>
-          <li><h3>Modeling and control of healthcare systems</h3><p>Combining mechanistic models, optimization, and learning, from physiological processes to hospital operations.</p></li>
-        </ul>
+        <p class="lead">
+          Clinical AI is shifting from models that make predictions to agents that take actions.
+          Some agents handle routine tasks; others supervise them. I work on the oversight layer
+          that keeps both operating as intended.
+        </p>
+        <figure class="system" aria-labelledby="system-cap">
+          <div class="sys-stack">
+            <div class="sys-node sys-human"><strong>Clinicians</strong><span>make the final call</span></div>
+            <div class="sys-arrow" aria-hidden="true">↑</div>
+            <div class="sys-node"><strong>Supervisory agent</strong><span>coordinates and reviews the work</span></div>
+            <div class="sys-arrow" aria-hidden="true">↑</div>
+            <div class="sys-row">
+              <div class="sys-node"><strong>Orders</strong><span>medications and tests</span></div>
+              <div class="sys-node"><strong>Monitors</strong><span>patients and workflows</span></div>
+              <div class="sys-node"><strong>Records</strong><span>results and notes</span></div>
+            </div>
+          </div>
+          <div class="sys-oversight">
+            <strong>Oversight layer</strong>
+            <span>Monitors every agent, enforces clinical constraints, attributes failures, and intervenes or escalates to a person.</span>
+          </div>
+          <figcaption id="system-cap">
+            Task agents, a supervisory agent and clinicians, with an oversight layer across all of them.
+          </figcaption>
+        </figure>
+        <p>
+          I treat oversight as a <strong>control problem</strong>: specify the limits a system must
+          respect, then enforce them through a supervisory layer outside the learned models. The same
+          approach applies wherever automated systems make consequential decisions.
+        </p>
       </section>
+
       <section class="section" id="projects">
-        <h2 class="section-title">Selected Projects</h2>
-        <h3 class="subhead">Current work</h3>
-        <ul class="earlier-list">
-          <li><div><h4 class="earlier-title">Supervisory control of clinical AI systems</h4><p class="meta">Duke University · 2026-present</p><p>Investigating methods for monitoring and constraining the behavior of interacting clinical AI agents, with an emphasis on runtime safety, attribution, and human oversight.</p></div></li>
-          <li><div><h4 class="earlier-title">Offline decision-making in critical care</h4><p class="meta">Duke University · 2026-present · Collaborative</p><p>Learning and evaluating decision policies from retrospective clinical data, with applications in sepsis management and organ allocation.</p></div></li>
-          <li><div><h4 class="earlier-title">Resilient healthcare systems</h4><p class="meta">Duke University · 2026-present</p><p>Studying stochastic optimization and sequential decision-making for hospital resource allocation under uncertainty, including climate-related disasters and demand surges.</p></div></li>
+        <h2 class="section-title">Projects</h2>
+        <p class="note">Select a project to see the problem, approach and outcome.</p>
+        <h3 class="subhead">Current</h3>
+        <ul class="project-list">
+          <li>
+            <details class="project">
+              <summary>
+                <span class="project-head"><span class="project-title">Oversight of multi-agent clinical AI</span><span class="meta">Duke · 2026-present</span></span>
+                <span class="project-sum">Detecting and containing errors in teams of interacting clinical AI agents.</span>
+              </summary>
+              <div class="project-body">
+                <svg class="fig" viewBox="0 0 480 200" role="img" aria-label="A slip by the first agent is caught by the oversight layer at the next step">
+                  <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mka" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+                  <rect class="band-box dash" x="20" y="14" width="440" height="34" rx="6"/>
+                  <text x="240" y="36" text-anchor="middle" class="acc">Oversight layer</text>
+                  <line class="ln dash" x1="66" y1="48" x2="66" y2="104"/>
+                  <rect class="box" x="20" y="104" width="92" height="44" rx="6"/>
+                  <text x="66" y="131" text-anchor="middle">Order</text>
+                  <line class="ac" x1="114" y1="126" x2="134" y2="126" marker-end="url(#a1)"/>
+                  <line class="ln dash" x1="182" y1="48" x2="182" y2="104"/>
+                  <rect class="box acb" x="136" y="104" width="92" height="44" rx="6"/>
+                  <text x="182" y="131" text-anchor="middle">Verify</text>
+                  <line class="ln" x1="230" y1="126" x2="250" y2="126" marker-end="url(#m1)"/>
+                  <line class="ln dash" x1="298" y1="48" x2="298" y2="104"/>
+                  <rect class="box" x="252" y="104" width="92" height="44" rx="6"/>
+                  <text x="298" y="131" text-anchor="middle">Dispense</text>
+                  <line class="ln" x1="346" y1="126" x2="366" y2="126" marker-end="url(#m1)"/>
+                  <line class="ln dash" x1="414" y1="48" x2="414" y2="104"/>
+                  <rect class="box" x="368" y="104" width="92" height="44" rx="6"/>
+                  <text x="414" y="131" text-anchor="middle">Record</text>
+                  <circle class="acf" cx="106" cy="104" r="9"/>
+                  <text x="106" y="109" text-anchor="middle" class="inv">!</text>
+                  <text x="66" y="174" text-anchor="middle" class="sm">error here</text>
+                  <text x="182" y="174" text-anchor="middle" class="sm acc">caught here</text>
+                  <text x="356" y="174" text-anchor="middle" class="sm">never reached</text>
+                </svg>
+                <!-- To use a figure from the paper instead: <img src="./img/figs/oversight.png" alt="..."> -->
+                <dl>
+                  <dt>Problem</dt>
+                  <dd>When several AI agents share a clinical workflow, an error by one can propagate through the others and surface only several steps later, and responsibility is hard to attribute.</dd>
+                  <dt>Approach</dt>
+                  <dd>A supervisory layer outside the agents that monitors their actions, checks them against clinical constraints, traces how a failure arose, and intervenes or escalates to a clinician.</dd>
+                  <dt>Outcome</dt>
+                  <dd>Ongoing research.</dd>
+                </dl>
+                <p class="methods">Methods: supervisory control, runtime monitoring, multi-agent LLM systems</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="project">
+              <summary>
+                <span class="project-head"><span class="project-title">Decision-making from observational clinical data</span><span class="meta">Duke · 2026-present · Collaborative</span></span>
+                <span class="project-sum">Learning treatment policies from historical records, with safeguards for when the data are thin.</span>
+              </summary>
+              <div class="project-body">
+                <svg class="fig" viewBox="0 0 480 200" role="img" aria-label="A policy learned from past decisions recommends when data support it and defers otherwise">
+                  <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mka" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+                  <rect class="box" x="24" y="62" width="78" height="86" rx="4"/>
+                  <rect class="box" x="32" y="54" width="78" height="86" rx="4"/>
+                  <rect class="box" x="40" y="46" width="78" height="86" rx="4"/>
+                  <line class="ln" x1="50" y1="66" x2="106" y2="66" opacity=".6"/>
+                  <line class="ln" x1="50" y1="79" x2="106" y2="79" opacity=".6"/>
+                  <line class="ln" x1="50" y1="92" x2="106" y2="92" opacity=".6"/>
+                  <line class="ln" x1="50" y1="105" x2="106" y2="105" opacity=".6"/>
+                  <line class="ln" x1="50" y1="118" x2="106" y2="118" opacity=".6"/>
+                  <text x="72" y="176" text-anchor="middle" class="sm">Past decisions</text>
+                  <line class="ln" x1="124" y1="100" x2="168" y2="100" marker-end="url(#m2)"/>
+                  <rect class="box" x="172" y="72" width="116" height="56" rx="6"/>
+                  <text x="230" y="97" text-anchor="middle">Learned</text>
+                  <text x="230" y="115" text-anchor="middle">policy</text>
+                  <text x="230" y="146" text-anchor="middle" class="sm">checked offline</text>
+                  <path class="ln" d="M290,100 L322,62" marker-end="url(#m2)"/>
+                  <path class="ac dash" d="M290,100 L322,138" marker-end="url(#a2)"/>
+                  <rect class="box" x="328" y="40" width="132" height="40" rx="6"/>
+                  <text x="394" y="65" text-anchor="middle">Recommend</text>
+                  <rect class="box acb" x="328" y="120" width="132" height="40" rx="6"/>
+                  <text x="394" y="145" text-anchor="middle">Defer to clinician</text>
+                  <text x="394" y="32" text-anchor="middle" class="sm">enough supporting data</text>
+                  <text x="394" y="178" text-anchor="middle" class="sm acc">too little data</text>
+                </svg>
+                <!-- To use a figure from the paper instead: <img src="./img/figs/offline.png" alt="..."> -->
+                <dl>
+                  <dt>Problem</dt>
+                  <dd>Hospitals hold years of treatment decisions, but a new decision policy cannot be tested by trial and error on patients.</dd>
+                  <dt>Approach</dt>
+                  <dd>Learn policies from retrospective data, estimate their performance before deployment, and constrain or abstain where the data do not support a recommendation. Applied to sepsis treatment and organ allocation.</dd>
+                  <dt>Outcome</dt>
+                  <dd>Ongoing research.</dd>
+                </dl>
+                <p class="methods">Methods: offline reinforcement learning, off-policy evaluation, contextual bandits, imitation learning</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="project">
+              <summary>
+                <span class="project-head"><span class="project-title">Health-system resource allocation under disasters</span><span class="meta">Duke · 2026-present</span></span>
+                <span class="project-sum">Re-planning beds, staff and supplies as climate-driven surges unfold.</span>
+              </summary>
+              <div class="project-body">
+                <svg class="fig" viewBox="0 0 480 200" role="img" aria-label="Planned capacity is re-planned in steps as patient demand surges after a storm">
+                  <defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mka" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+                  <line class="ln" x1="40" y1="170" x2="462" y2="170" marker-end="url(#m3)"/>
+                  <line class="ln" x1="40" y1="170" x2="40" y2="18" marker-end="url(#m3)"/>
+                  <text x="460" y="188" text-anchor="end" class="sm">time</text>
+                  <text x="48" y="22" text-anchor="start" class="sm">patients</text>
+                  <line class="ln dash" x1="168" y1="34" x2="168" y2="170"/>
+                  <text x="172" y="42" text-anchor="start" class="sm">storm hits</text>
+                  <path class="ac" d="M40,150 C110,149 150,142 190,112 S270,40 320,48 S410,118 460,128"/>
+                  <path class="ln2" d="M40,140 H120 V128 H190 V98 H250 V58 H330 V70 H395 V112 H460"/>
+                  <circle class="dot" cx="120" cy="128" r="3.5"/>
+                  <circle class="dot" cx="190" cy="98" r="3.5"/>
+                  <circle class="dot" cx="250" cy="58" r="3.5"/>
+                  <circle class="dot" cx="330" cy="70" r="3.5"/>
+                  <circle class="dot" cx="395" cy="112" r="3.5"/>
+                  <text x="330" y="34" text-anchor="start" class="sm acc">patient demand</text>
+                  <text x="48" y="163" text-anchor="start" class="sm">planned capacity</text>
+                  <text x="300" y="164" text-anchor="start" class="sm acc">● re-plan points</text>
+                </svg>
+                <!-- To use a figure from the paper instead: <img src="./img/figs/surge.png" alt="..."> -->
+                <dl>
+                  <dt>Problem</dt>
+                  <dd>Hurricanes, floods and heat waves bring patient surges at the same time they disrupt staffing, capacity and supply chains.</dd>
+                  <dt>Approach</dt>
+                  <dd>Stochastic optimization that re-plans allocations as forecasts update, paired with reinforcement learning policies that adapt over repeated events.</dd>
+                  <dt>Outcome</dt>
+                  <dd>Ongoing research.</dd>
+                </dl>
+                <p class="methods">Methods: stochastic optimization, rolling-horizon planning, reinforcement learning</p>
+              </div>
+            </details>
+          </li>
         </ul>
-        <h3 class="subhead">Previous work</h3>
-        <ul class="earlier-list">
-          <li><div><h4 class="earlier-title">Adaptive radiation therapy</h4><p class="meta">University of Chicago · 2024-2026</p><p>Patient-specific reinforcement learning for automated treatment planning and adaptation in radiation oncology.</p><p><a href="https://proceedings.mlr.press/v298/madondo25a.html">Paper</a></p></div></li>
-          <li><div><h4 class="earlier-title">Learning to control neuronal dynamics</h4><p class="meta">Emory University · 2019-2024</p><p>Learning closed-loop control policies for biophysical models of neuronal dynamics, with applications in deep brain stimulation.</p><p><a href="https://arxiv.org/abs/2311.07563">Paper</a> · <a href="https://github.com/mmadondo/HH_control">Code</a> · <a href="./docs/Malvern_SIAM_MDS22_Poster.pdf">Poster</a></p></div></li>
-          <li><div><h4 class="earlier-title">Physiological control and automated insulin delivery</h4><p class="meta">Emory · IBM Research · Eli Lilly · 2021-2023</p><p>Reinforcement learning and optimal control for glucose regulation in type 1 diabetes, including hybrid control methods and fairness across patient populations.</p></div></li>
-          <li><div><h4 class="earlier-title">Sequential decision-making in environmental systems</h4><p class="meta">IBM Research · 2022</p><p>Developing simulation environments and reinforcement learning methods for sustainable crop management under environmental and resource constraints.</p><p><a href="https://arxiv.org/abs/2302.04988">Paper</a> · <a href="https://github.com/IBM/SWATgym">Code</a></p></div></li>
+        <h3 class="subhead">Previous</h3>
+        <ul class="project-list">
+          <li>
+            <details class="project">
+              <summary>
+                <span class="project-head"><span class="project-title">Adaptive radiation therapy</span><span class="meta">University of Chicago · 2024-2026</span></span>
+                <span class="project-sum">Patient-specific reinforcement learning that updates treatment plans as anatomy changes.</span>
+              </summary>
+              <div class="project-body">
+                <svg class="fig" viewBox="0 0 480 200" role="img" aria-label="The treatment plan shrinks with the tumor as anatomy changes over treatment">
+                  <defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mka" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+                  <rect class="tum" x="150" y="12" width="12" height="10" rx="2"/>
+                  <text x="168" y="21" text-anchor="start" class="sm">tumor</text>
+                  <line class="ac dash" x1="236" y1="17" x2="262" y2="17"/>
+                  <text x="268" y="21" text-anchor="start" class="sm">treated region</text>
+                  <ellipse class="box" cx="110" cy="104" rx="80" ry="58"/>
+                  <ellipse class="tum" cx="118" cy="100" rx="26" ry="20"/>
+                  <ellipse class="ac dash" cx="118" cy="100" rx="37" ry="30"/>
+                  <text x="110" y="186" text-anchor="middle" class="sm">Week 1</text>
+                  <line class="ln" x1="204" y1="104" x2="276" y2="104" marker-end="url(#m4)"/>
+                  <text x="240" y="90" text-anchor="middle" class="sm">agent</text>
+                  <text x="240" y="126" text-anchor="middle" class="sm">re-plans</text>
+                  <ellipse class="box" cx="370" cy="106" rx="74" ry="54"/>
+                  <ellipse class="ln dash" cx="378" cy="100" rx="37" ry="30" opacity=".5"/>
+                  <ellipse class="tum" cx="378" cy="101" rx="16" ry="13"/>
+                  <ellipse class="ac dash" cx="378" cy="101" rx="25" ry="21"/>
+                  <text x="370" y="186" text-anchor="middle" class="sm">Weeks later</text>
+                </svg>
+                <!-- To use a figure from the paper instead: <img src="./img/figs/protonrl.png" alt="..."> -->
+                <dl>
+                  <dt>Problem</dt>
+                  <dd>Tumors and surrounding anatomy change over weeks of radiotherapy, and manual re-planning is slow and labor-intensive.</dd>
+                  <dt>Approach</dt>
+                  <dd>A reinforcement learning agent, fine-tuned to each patient, that adjusts the treatment plan to new imaging while respecting dose limits on healthy tissue.</dd>
+                  <dt>Outcome</dt>
+                  <dd>Published at MLHC 2025; presented at AAPM 2025.</dd>
+                </dl>
+                <p class="methods">Methods: deep reinforcement learning, patient-specific fine-tuning, treatment planning</p>
+                <p class="project-links"><a href="https://proceedings.mlr.press/v298/madondo25a.html">Paper</a></p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="project">
+              <summary>
+                <span class="project-head"><span class="project-title">Learning to control neuronal dynamics</span><span class="meta">Emory University · 2019-2024</span></span>
+                <span class="project-sum">Closed-loop stimulation policies for biophysical neuron models, toward adaptive deep brain stimulation.</span>
+              </summary>
+              <div class="project-body">
+                <svg class="fig" viewBox="0 0 480 200" role="img" aria-label="Irregular neuron firing becomes regular once adaptive stimulation is switched on">
+                  <defs><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mka" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+                  <text x="20" y="20" text-anchor="start" class="sm">neuron voltage</text>
+                  <path class="ln2" d="M20,82 L34,82 L38,30 L42,96 L46,82 L52,82 L56,30 L60,96 L64,82 L60,82 L64,30 L68,96 L72,82 L96,82 L100,30 L104,96 L108,82 L104,82 L108,30 L112,96 L116,82 L150,82 L154,30 L158,96 L162,82 L166,82 L170,30 L174,96 L178,82 L176,82 L180,30 L184,96 L188,82 L206,82 L210,30 L214,96 L218,82 L236,82"/>
+                  <path class="ac" d="M244,82 L252,82 L256,40 L260,96 L264,82 L288,82 L292,40 L296,96 L300,82 L324,82 L328,40 L332,96 L336,82 L360,82 L364,40 L368,96 L372,82 L396,82 L400,40 L404,96 L408,82 L432,82 L436,40 L440,96 L444,82 L464,82"/>
+                  <line class="ln dash" x1="240" y1="14" x2="240" y2="182"/>
+                  <text x="246" y="24" text-anchor="start" class="sm acc">controller on</text>
+                  <text x="20" y="128" text-anchor="start" class="sm">stimulation</text>
+                  <rect class="bar" x="30" y="150" width="6" height="22"/>
+                  <rect class="bar" x="50" y="150" width="6" height="22"/>
+                  <rect class="bar" x="70" y="150" width="6" height="22"/>
+                  <rect class="bar" x="90" y="150" width="6" height="22"/>
+                  <rect class="bar" x="110" y="150" width="6" height="22"/>
+                  <rect class="bar" x="130" y="150" width="6" height="22"/>
+                  <rect class="bar" x="150" y="150" width="6" height="22"/>
+                  <rect class="bar" x="170" y="150" width="6" height="22"/>
+                  <rect class="bar" x="190" y="150" width="6" height="22"/>
+                  <rect class="bar" x="210" y="150" width="6" height="22"/>
+                  <rect class="bar" x="230" y="150" width="6" height="22"/>
+                  <rect class="barac" x="250" y="164.0" width="6" height="8.0"/>
+                  <rect class="barac" x="268" y="153.0" width="6" height="19.0"/>
+                  <rect class="barac" x="286" y="150.4" width="6" height="21.6"/>
+                  <rect class="barac" x="304" y="158.0" width="6" height="14.0"/>
+                  <rect class="barac" x="322" y="157.8" width="6" height="14.2"/>
+                  <rect class="barac" x="340" y="150.3" width="6" height="21.7"/>
+                  <rect class="barac" x="358" y="153.2" width="6" height="18.8"/>
+                  <rect class="barac" x="376" y="163.8" width="6" height="8.2"/>
+                  <rect class="barac" x="394" y="152.9" width="6" height="19.1"/>
+                  <rect class="barac" x="412" y="150.4" width="6" height="21.6"/>
+                  <rect class="barac" x="430" y="158.2" width="6" height="13.8"/>
+                  <rect class="barac" x="448" y="157.6" width="6" height="14.4"/>
+                  <text x="130" y="194" text-anchor="middle" class="sm">fixed pulses</text>
+                  <text x="354" y="194" text-anchor="middle" class="sm acc">adapted to activity</text>
+                </svg>
+                <!-- To use a figure from the paper instead: <img src="./img/figs/hh.png" alt="..."> -->
+                <dl>
+                  <dt>Problem</dt>
+                  <dd>Deep brain stimulation typically delivers fixed pulses, regardless of the brain’s activity at that moment.</dd>
+                  <dt>Approach</dt>
+                  <dd>Learn feedback control policies on Hodgkin-Huxley models of neuronal dynamics that adjust stimulation as activity changes.</dd>
+                  <dt>Outcome</dt>
+                  <dd>Published at ML4H 2023 (Findings).</dd>
+                </dl>
+                <p class="methods">Methods: optimal control, neural networks, Hodgkin-Huxley dynamics</p>
+                <p class="project-links"><a href="https://arxiv.org/abs/2311.07563">Paper</a> · <a href="https://github.com/mmadondo/HH_control">Code</a> · <a href="./docs/Malvern_SIAM_MDS22_Poster.pdf">Poster</a></p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="project">
+              <summary>
+                <span class="project-head"><span class="project-title">Automated insulin delivery</span><span class="meta">IBM Research · Eli Lilly · 2021-2023</span></span>
+                <span class="project-sum">Learning-based control for glucose regulation in type 1 diabetes.</span>
+              </summary>
+              <div class="project-body">
+                <svg class="fig" viewBox="0 0 480 200" role="img" aria-label="Glucose swings outside the target range until the controller keeps it inside">
+                  <defs><marker id="m6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mka" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+                  <rect class="band" x="20" y="62" width="440" height="44"/>
+                  <text x="456" y="58" text-anchor="end" class="sm acc">target range</text>
+                  <text x="22" y="22" text-anchor="start" class="sm">glucose</text>
+                  <path class="ln2" d="M20,70 C40,30 60,30 80,80 S120,150 140,110 S175,40 200,75"/>
+                  <path class="ac" d="M200,75 C215,95 230,96 250,88 S290,78 310,84 S360,92 380,86 S430,80 460,84"/>
+                  <line class="ln dash" x1="200" y1="14" x2="200" y2="186"/>
+                  <text x="206" y="24" text-anchor="start" class="sm acc">controller on</text>
+                  <text x="22" y="140" text-anchor="start" class="sm">insulin doses</text>
+                  <rect class="barac" x="210" y="164.0" width="7" height="16.0"/>
+                  <rect class="barac" x="232" y="166.4" width="7" height="13.6"/>
+                  <rect class="barac" x="254" y="172.3" width="7" height="7.7"/>
+                  <rect class="barac" x="276" y="169.0" width="7" height="11.0"/>
+                  <rect class="barac" x="298" y="164.6" width="7" height="15.4"/>
+                  <rect class="barac" x="320" y="164.6" width="7" height="15.4"/>
+                  <rect class="barac" x="342" y="169.1" width="7" height="10.9"/>
+                  <rect class="barac" x="364" y="172.1" width="7" height="7.9"/>
+                  <rect class="barac" x="386" y="166.2" width="7" height="13.8"/>
+                  <rect class="barac" x="408" y="164.0" width="7" height="16.0"/>
+                  <rect class="barac" x="430" y="166.5" width="7" height="13.5"/>
+                  <rect class="barac" x="452" y="172.5" width="7" height="7.5"/>
+                  <rect class="bar" x="40" y="154" width="7" height="26"/>
+                  <rect class="bar" x="90" y="176" width="7" height="4"/>
+                  <rect class="bar" x="130" y="150" width="7" height="30"/>
+                  <rect class="bar" x="170" y="174" width="7" height="6"/>
+                </svg>
+                <!-- To use a figure from the paper instead: <img src="./img/figs/insulin.png" alt="..."> -->
+                <dl>
+                  <dt>Problem</dt>
+                  <dd>People with type 1 diabetes adjust insulin continually, and dosing errors cause dangerous highs and lows.</dd>
+                  <dt>Approach</dt>
+                  <dd>Controllers combining learned glucose models with control theory, including fairness constraints so dosing performs well across patient groups.</dd>
+                  <dt>Outcome</dt>
+                  <dd>Industry research internships at IBM Research and Eli Lilly.</dd>
+                </dl>
+                <p class="methods">Methods: reinforcement learning, neural ODEs, PID and HJB optimal control</p>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details class="project">
+              <summary>
+                <span class="project-head"><span class="project-title">Sustainable crop management</span><span class="meta">IBM Research · 2022</span></span>
+                <span class="project-sum">An open-source simulation environment for testing crop-management strategies with RL.</span>
+              </summary>
+              <div class="project-body">
+                <svg class="fig" viewBox="0 0 480 200" role="img" aria-label="An RL agent chooses water and fertilizer, and the simulated farm reports back yield and runoff">
+                  <defs><marker id="m7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker><marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mka" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+                  <rect class="box" x="30" y="52" width="150" height="96" rx="6"/>
+                  <line class="ac" x1="44" y1="66" x2="166" y2="66" opacity=".45"/>
+                  <line class="ac" x1="44" y1="80" x2="166" y2="80" opacity=".45"/>
+                  <line class="ac" x1="44" y1="94" x2="166" y2="94" opacity=".45"/>
+                  <line class="ac" x1="44" y1="108" x2="166" y2="108" opacity=".45"/>
+                  <line class="ac" x1="44" y1="122" x2="166" y2="122" opacity=".45"/>
+                  <line class="ac" x1="44" y1="136" x2="166" y2="136" opacity=".45"/>
+                  <text x="105" y="172" text-anchor="middle" class="sm">Simulated farm (SWAT)</text>
+                  <circle class="box" cx="380" cy="100" r="44"/>
+                  <text x="380" y="97" text-anchor="middle">RL</text>
+                  <text x="380" y="115" text-anchor="middle">agent</text>
+                  <path class="ln" d="M186,78 Q280,22 334,82" marker-end="url(#m7)"/>
+                  <text x="262" y="36" text-anchor="middle" class="sm">yield, runoff, soil</text>
+                  <path class="ac" d="M334,120 Q280,180 186,124" marker-end="url(#a7)"/>
+                  <text x="262" y="182" text-anchor="middle" class="sm acc">water, fertilizer</text>
+                </svg>
+                <!-- To use a figure from the paper instead: <img src="./img/figs/swatgym.png" alt="..."> -->
+                <dl>
+                  <dt>Problem</dt>
+                  <dd>Farm management trades crop yield against water use, fertilizer cost and environmental runoff.</dd>
+                  <dt>Approach</dt>
+                  <dd>SWATGym, an open-source reinforcement learning environment built on the SWAT agricultural model, where agents can try out management strategies in simulation.</dd>
+                  <dt>Outcome</dt>
+                  <dd>Published at the AAAI 2023 AI for Social Good workshop.</dd>
+                </dl>
+                <p class="methods">Methods: reinforcement learning, simulation environments</p>
+                <p class="project-links"><a href="https://arxiv.org/abs/2302.04988">Paper</a> · <a href="https://github.com/IBM/SWATgym">Code</a></p>
+              </div>
+            </details>
+          </li>
         </ul>
       </section>
 <section class="section" id="publications">
@@ -89,37 +433,31 @@
   <p class="note">Full list on <a href="https://scholar.google.com/citations?user=yYwEzOcAAAAJ&amp;hl=en">Google Scholar</a>.</p>
   <ol class="pub-list">
     <li class="pub-item">
-      <span class="pub-year">2025</span>
       <div><p class="pub-title"><a href="https://proceedings.mlr.press/v298/madondo25a.html">Patient-Specific Deep Reinforcement Learning for Automatic Replanning in Head-and-Neck Cancer Proton Therapy</a></p>
         <p class="pub-authors"><strong>M. Madondo</strong>, Y. Shao, Y. Liu, J. Zhou, X. Yang, Z. Tian</p>
         <p class="pub-venue">Machine Learning for Health Care (MLHC), 2025</p></div>
     </li>
     <li class="pub-item">
-      <span class="pub-year">2025</span>
       <div><p class="pub-title">Deep Learning-Based Applicator Selection Between Syed and T&amp;O in High-Dose-Rate Brachytherapy for Locally Advanced Cervical Cancer: A Retrospective Study</p>
         <p class="pub-authors">R. Jiang, <strong>M. Madondo</strong>, X. Zhang, Y. Shao, M. Moradi, J. Sohn, T. Wu, X. Yang, Y. Hasan, Z. Tian</p>
         <p class="pub-venue">Physics in Medicine &amp; Biology, 2025</p></div>
     </li>
     <li class="pub-item">
-      <span class="pub-year">2025</span>
       <div><p class="pub-title"><a href="https://arxiv.org/abs/2506.11957">Automated Treatment Planning for Interstitial HDR Brachytherapy for Locally Advanced Cervical Cancer Using Deep Reinforcement Learning</a></p>
         <p class="pub-authors">M. Moradi, R. Jiang, Y. Liu, <strong>M. Madondo</strong>, T. Wu, J. Sohn, X. Yang, Y. Hasan, Z. Tian</p>
         <p class="pub-venue">arXiv:2506.11957, 2025</p></div>
     </li>
     <li class="pub-item">
-      <span class="pub-year">2023</span>
       <div><p class="pub-title"><a href="https://arxiv.org/abs/2311.07563">Learning Control Policies of Hodgkin-Huxley Neuronal Dynamics</a></p>
         <p class="pub-authors"><strong>M. Madondo</strong>, D. Verma, L. Ruthotto, N. Au Yong</p>
         <p class="pub-venue">Machine Learning for Health (ML4H), Findings Track, 2023</p></div>
     </li>
     <li class="pub-item">
-      <span class="pub-year">2023</span>
       <div><p class="pub-title"><a href="https://arxiv.org/abs/2302.04988">A SWAT-based Reinforcement Learning Framework for Crop Management</a></p>
         <p class="pub-authors"><strong>M. Madondo</strong>, M. Azmat, K. Dipietro, R. Horesh, M. Jacobs, A. Bawa, R. Srinivasan, F. O&#x27;Donncha</p>
         <p class="pub-venue">AI for Social Good Workshop, AAAI, 2023</p></div>
     </li>
     <li class="pub-item">
-      <span class="pub-year">2023</span>
       <div><p class="pub-title"><a href="https://ijcai.org/proceedings/2023/654">Forecasting Soil Moisture Using Domain Inspired Temporal Graph Convolution Neural Networks</a></p>
         <p class="pub-authors">M. Azmat, <strong>M. Madondo</strong>, K. Dipietro, R. Horesh, A. Bawa, M. Jacobs, R. Srinivasan, F. O&#x27;Donncha</p>
         <p class="pub-venue">IJCAI Special Track on AI for Social Good, 2023</p></div>
@@ -130,7 +468,7 @@
   <h2 class="section-title">Background</h2>
   <ul class="background-list">
     <li><span class="timeline-date">Jul 2026-present</span><div><h3>Postdoctoral Associate</h3><p>Duke University · Department of Surgery</p></div></li>
-    <li><span class="timeline-date">Jul 2024-May 2026</span><div><h3>Research Scientist</h3><p>University of Chicago ·Dept. of Radiation &amp; Cellular Oncology</p></div></li>
+    <li><span class="timeline-date">Jul 2024-May 2026</span><div><h3>Research Scientist</h3><p>University of Chicago · Dept. of Radiation &amp; Cellular Oncology</p></div></li>
     <li><span class="timeline-date">Aug 2019-May 2024</span><div><h3>PhD, Computer Science</h3><p>Emory University · Machine Learning &amp; Inverse Problems Group</p></div></li>
     <li><span class="timeline-date">May-Aug 2023</span><div><h3>PhD Machine Learning &amp; AI Intern</h3><p>Eli Lilly &amp; Company</p></div></li>
     <li><span class="timeline-date">Summers 2021, 2022</span><div><h3>PhD Research Intern</h3><p>IBM Research</p></div></li>
@@ -140,7 +478,7 @@
 <section class="section" id="honors">
   <h2 class="section-title">Honors &amp; Service</h2>
   <ul class="plain-list">
-    <li><span class="year">2026</span><span>Co-inventor, US Patent Application US 12,639,916 B2 (IBM Research)</span></li>
+    <li><span class="year">2026</span><span>Co-inventor, US Patent 12,639,916 B2 (IBM Research)</span></li>
     <li><span class="year">2025</span><span>Alumni Board of Directors, The College of St. Scholastica</span></li>
     <li><span class="year">2021</span><span>Google PhD Fellowship, Computational Neural &amp; Cognitive Sciences</span></li>
     <li><span class="year">2020</span><span>Science ATL Communication Fellow</span></li>
